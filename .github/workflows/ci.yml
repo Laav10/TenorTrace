@@ -1,0 +1,36 @@
+name: TenorTrace tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            constraints.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m pip wheel . --no-deps --wheel-dir dist
+      - run: python -m pip install --force-reinstall --no-deps dist/*.whl
+      - name: Verify installed command and bundled data
+        working-directory: ${{ runner.temp }}
+        run: |
+          tenortrace --version
+          tenortrace validate
+          tenortrace run --output tenortrace-report
+          tenortrace portfolio --output tenortrace-portfolio-report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-report-py${{ matrix.python-version }}
+          path: |
+            ${{ runner.temp }}/tenortrace-report
+            ${{ runner.temp }}/tenortrace-portfolio-report
