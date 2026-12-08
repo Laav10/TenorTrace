@@ -1,0 +1,20 @@
+{
+  "source": "https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv?download=1",
+  "source_provider": "Board of Governors of the Federal Reserve System",
+  "reference": "Gurkaynak, Sack and Wright (2007), nominal off-the-run Treasury curve",
+  "units": "BETA0-BETA3 in percent; TAU1-TAU2 in years; continuous compounding",
+  "requested_start": "2007-01-01",
+  "requested_end": "2025-12-31",
+  "quality": {
+    "input_rows": 4958,
+    "complete_rows": 4754,
+    "dropped_rows": 204,
+    "start": "2007-01-02",
+    "end": "2025-12-31",
+    "missing_policy": "Drop incomplete curves; never fill missing dates."
+  },
+  "retrieved_at_utc": "2026-12-08T15:05:01.807837+00:00",
+  "source_payload_sha256": "87e048ddcd2633558a3c8c0e20f6d9559f2c88299cc40ffe9d31a1c7b59c13b2",
+  "sha256": "39fc8fabc36393fb18c452e043a24d09d7eb215e1c012e86d0e8be9f6b94d88e",
+  "vintage_warning": "Historical fitted curves, not point-in-time release vintages. Subject to revision."
+}

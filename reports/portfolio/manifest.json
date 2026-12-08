@@ -1,0 +1,119 @@
+{
+  "tenortrace_version": "2.0.1",
+  "experiment": "Does forecast quality translate into portfolio value?",
+  "config": {
+    "window": 504,
+    "test_start": "2020-01-01",
+    "momentum": 63,
+    "rebalance": 5,
+    "decay": 0.94,
+    "target_vol": 0.04,
+    "fixed_exposure": null,
+    "max_exposure": 1.0,
+    "cost_bps": 1.0,
+    "bootstrap_draws": 1000,
+    "block_size": 20,
+    "seed": 1729
+  },
+  "quality": {
+    "input_rows": 4958,
+    "complete_rows": 4754,
+    "dropped_rows": 204,
+    "start": "2007-01-02",
+    "end": "2025-12-31",
+    "missing_policy": "Drop incomplete curves; never fill missing dates."
+  },
+  "provenance": {
+    "status": "verified",
+    "sha256": "39fc8fabc36393fb18c452e043a24d09d7eb215e1c012e86d0e8be9f6b94d88e",
+    "metadata": {
+      "source": "https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv?download=1",
+      "source_provider": "Board of Governors of the Federal Reserve System",
+      "reference": "Gurkaynak, Sack and Wright (2007), nominal off-the-run Treasury curve",
+      "units": "BETA0-BETA3 in percent; TAU1-TAU2 in years; continuous compounding",
+      "requested_start": "2007-01-01",
+      "requested_end": "2025-12-31",
+      "quality": {
+        "input_rows": 4958,
+        "complete_rows": 4754,
+        "dropped_rows": 204,
+        "start": "2007-01-02",
+        "end": "2025-12-31",
+        "missing_policy": "Drop incomplete curves; never fill missing dates."
+      },
+      "retrieved_at_utc": "2026-12-08T15:05:01.807837+00:00",
+      "source_payload_sha256": "87e048ddcd2633558a3c8c0e20f6d9559f2c88299cc40ffe9d31a1c7b59c13b2",
+      "sha256": "39fc8fabc36393fb18c452e043a24d09d7eb215e1c012e86d0e8be9f6b94d88e",
+      "vintage_warning": "Historical fitted curves, not point-in-time release vintages. Subject to revision."
+    }
+  },
+  "input_sha256": "39fc8fabc36393fb18c452e043a24d09d7eb215e1c012e86d0e8be9f6b94d88e",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "arch": "9.0.0"
+  },
+  "test_start": "2020-01-02",
+  "test_end": "2025-12-31",
+  "out_of_sample_dates": 1500,
+  "forecast_horizon_observations": 2,
+  "execution_delay_closes": 1,
+  "strategies": 4,
+  "matched_signal_treatments": 3,
+  "calibrated_fixed_exposure": 1.0,
+  "cost_scenarios_bps": [
+    0,
+    0.5,
+    1,
+    2,
+    5,
+    10,
+    20,
+    50,
+    100
+  ],
+  "warning_count": 0,
+  "bootstrap": {
+    "qlike_garch_minus_ewma": {
+      "mean": 0.009583841699499818,
+      "ci95_low": -0.030866337267530304,
+      "ci95_high": 0.044269682694211825,
+      "draws": 1000,
+      "block_size": 20,
+      "seed": 1729,
+      "interpretation": "GARCH minus EWMA QLIKE; negative favors GARCH. Percent-return-squared units."
+    },
+    "return_garch_minus_ewma": {
+      "mean": 0.00017847611067503343,
+      "ci95_low": -0.002930846780284703,
+      "ci95_high": 0.0034461029393400766,
+      "draws": 1000,
+      "block_size": 20,
+      "seed": 1729,
+      "interpretation": "GARCH minus EWMA annualized arithmetic mean net return; not a CAGR difference."
+    },
+    "forecast_qlike": {
+      "Static": -0.8753648821735599,
+      "EWMA": -1.5405714634592513,
+      "GARCH": -1.5309876217597518
+    }
+  },
+  "cost_break_even_vs_fixed": {
+    "EWMA": {
+      "cost_bps": 14.0634232422137,
+      "upper_bound_bps": 100,
+      "status": "Dynamic policy overtakes Fixed at this crossing",
+      "total_return_advantage_at_zero": -0.011488688076768616,
+      "total_return_advantage_at_upper_bound": 0.02764546279437141
+    },
+    "GARCH": {
+      "cost_bps": 7.818885101936707,
+      "upper_bound_bps": 100,
+      "status": "Dynamic policy overtakes Fixed at this crossing",
+      "total_return_advantage_at_zero": -0.010732855249401263,
+      "total_return_advantage_at_upper_bound": 0.05111306344899669
+    }
+  },
+  "scope": "Synthetic monthly-rolled coupon-bond research; historical revised fitted curves, not live trading or realized security returns."
+}

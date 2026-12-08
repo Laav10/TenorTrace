@@ -1,0 +1,59 @@
+{
+  "tenortrace_version": "2.0.1",
+  "config": {
+    "window": 504,
+    "test_size": 252,
+    "step": 5,
+    "ewma_decay": 0.94,
+    "arima_order": [
+      1,
+      0,
+      0
+    ],
+    "garch_order": [
+      1,
+      1
+    ]
+  },
+  "quality": {
+    "input_rows": 1043,
+    "missing_rows": 45,
+    "complete_rows": 998,
+    "start": "2022-01-03",
+    "end": "2025-12-31",
+    "missing_policy": "Drop incomplete dates; never forward-fill or backfill."
+  },
+  "provenance": {
+    "status": "verified",
+    "sha256": "f8a929d55ece5777a59b0facacea2f42eee63c667505a767e66c21926ec0f793",
+    "metadata": {
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2,DGS5,DGS10",
+      "source_provider": "Board of Governors of the Federal Reserve System via FRED",
+      "prepared_on": "2026-12-08",
+      "series": [
+        "DGS2",
+        "DGS5",
+        "DGS10"
+      ],
+      "units": "percent per annum",
+      "requested_start": "2022-01-01",
+      "requested_end": "2025-12-31",
+      "raw_rows": 1043,
+      "complete_rows": 998,
+      "sha256": "f8a929d55ece5777a59b0facacea2f42eee63c667505a767e66c21926ec0f793",
+      "note": "Historical downloaded snapshot, not a point-in-time vintage dataset."
+    }
+  },
+  "input_sha256": "f8a929d55ece5777a59b0facacea2f42eee63c667505a767e66c21926ec0f793",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "statsmodels": "0.15.0",
+    "arch": "9.0.0"
+  },
+  "series_date_forecasts": 153,
+  "test_origin_dates": 51,
+  "warning_count": 0,
+  "scope": "Historical one-observation-ahead Treasury yield-change research; not bond total returns or an investable strategy."
+}

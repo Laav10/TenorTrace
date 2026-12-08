@@ -1,0 +1,25 @@
+{
+  "release": "2.0.1",
+  "verified_on": "2026-12-08",
+  "python": "3.12.16",
+  "tests_passed": 57,
+  "installation": "Renamed wheel installed and both CLI workflows executed outside the checkout",
+  "tests_command": "python -m unittest discover -s tests -v",
+  "research_command": "tenortrace portfolio",
+  "source_and_installed_outputs": "All seven result CSVs numerically identical, rtol=1e-12, atol=1e-14",
+  "complete_curve_dates": 4754,
+  "out_of_sample_dates": 1500,
+  "cost_scenarios": 9,
+  "strategies": 4,
+  "optimizer_warnings": 0,
+  "source_data_provenance": "Verified snapshot SHA256; official Federal Reserve download",
+  "remote_ci_status": "Configured for Python 3.11 and 3.12, not yet run remotely",
+  "numerical_regression": "Nine output CSVs matched pre-rename results, rtol=1e-12, atol=1e-14",
+  "brand_name_check": "GitHub repository-name search TenorTrace in:name returned zero results on 2026-12-08",
+  "verified_commands": [
+    "tenortrace --version",
+    "tenortrace validate",
+    "tenortrace run",
+    "tenortrace portfolio"
+  ]
+}

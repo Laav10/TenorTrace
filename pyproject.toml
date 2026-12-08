@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tenortrace-research"
+version = "2.0.1"
+description = "Matched-signal fixed-income portfolio research with volatility forecasts and trading costs"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Laavanya Rajan"}]
+dependencies = [
+    "numpy>=2.0,<3",
+    "pandas>=2.2,<3",
+    "scipy>=1.13,<2",
+    "statsmodels>=0.14.4,<0.16",
+    "arch>=7.2,<10",
+    "matplotlib>=3.9,<4",
+]
+
+[project.scripts]
+tenortrace = "tenortrace.cli:main"
+
+[tool.setuptools]
+packages = ["tenortrace"]
+
+[tool.setuptools.package-data]
+tenortrace = ["datasets/*.csv", "datasets/*.json"]

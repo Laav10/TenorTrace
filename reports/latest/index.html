@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TenorTrace results</title><style>body{font:16px system-ui;max-width:1050px;margin:36px auto;padding:0 18px;color:#152b44}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:9px;border:1px solid #d2dce8;text-align:left}th{background:#edf3fa}img{max-width:100%}pre{white-space:pre-wrap;background:#f2f5f9;padding:18px}p{line-height:1.6}</style></head><body><h1>TenorTrace research report</h1><p>153 out-of-sample series/date forecasts across 51 target dates and 3 Treasury maturities.</p><h2>Mean-change forecast accuracy</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>tenor</th>
+      <th>task</th>
+      <th>model</th>
+      <th>forecasts</th>
+      <th>mae_bp</th>
+      <th>rmse_bp</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>DGS10</td>
+      <td>Mean change</td>
+      <td>Zero change</td>
+      <td>51</td>
+      <td>4.2353</td>
+      <td>4.8990</td>
+    </tr>
+    <tr>
+      <td>DGS10</td>
+      <td>Mean change</td>
+      <td>ARIMA(1,0,0)</td>
+      <td>51</td>
+      <td>4.2520</td>
+      <td>4.9220</td>
+    </tr>
+    <tr>
+      <td>DGS2</td>
+      <td>Mean change</td>
+      <td>Zero change</td>
+      <td>51</td>
+      <td>4.2157</td>
+      <td>5.7446</td>
+    </tr>
+    <tr>
+      <td>DGS2</td>
+      <td>Mean change</td>
+      <td>ARIMA(1,0,0)</td>
+      <td>51</td>
+      <td>4.2267</td>
+      <td>5.7120</td>
+    </tr>
+    <tr>
+      <td>DGS5</td>
+      <td>Mean change</td>
+      <td>Zero change</td>
+      <td>51</td>
+      <td>4.7843</td>
+      <td>5.9376</td>
+    </tr>
+    <tr>
+      <td>DGS5</td>
+      <td>Mean change</td>
+      <td>ARIMA(1,0,0)</td>
+      <td>51</td>
+      <td>4.7968</td>
+      <td>5.9474</td>
+    </tr>
+  </tbody>
+</table><h2>Variance forecast loss</h2><p>QLIKE kernel: log(v) + change²/v; lower is better on the same observations.</p><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>tenor</th>
+      <th>task</th>
+      <th>model</th>
+      <th>forecasts</th>
+      <th>qlike</th>
+      <th>variance_rmse_bp2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>DGS10</td>
+      <td>Variance</td>
+      <td>EWMA</td>
+      <td>51</td>
+      <td>4.1023</td>
+      <td>24.6163</td>
+    </tr>
+    <tr>
+      <td>DGS10</td>
+      <td>Variance</td>
+      <td>GARCH(1,1)</td>
+      <td>51</td>
+      <td>4.1877</td>
+      <td>27.9164</td>
+    </tr>
+    <tr>
+      <td>DGS2</td>
+      <td>Variance</td>
+      <td>EWMA</td>
+      <td>51</td>
+      <td>4.3117</td>
+      <td>60.7323</td>
+    </tr>
+    <tr>
+      <td>DGS2</td>
+      <td>Variance</td>
+      <td>GARCH(1,1)</td>
+      <td>51</td>
+      <td>4.5078</td>
+      <td>64.2119</td>
+    </tr>
+    <tr>
+      <td>DGS5</td>
+      <td>Variance</td>
+      <td>EWMA</td>
+      <td>51</td>
+      <td>4.4090</td>
+      <td>52.0948</td>
+    </tr>
+    <tr>
+      <td>DGS5</td>
+      <td>Variance</td>
+      <td>GARCH(1,1)</td>
+      <td>51</td>
+      <td>4.5893</td>
+      <td>57.3537</td>
+    </tr>
+  </tbody>
+</table><img src="volatility.png" alt="EWMA and GARCH yield-change volatility forecasts"><h2>Research scope</h2><p>ARIMA predicts mean yield changes; GARCH and EWMA predict their variance. These are different tasks. Squared observed changes are a noisy variance proxy. No random train/test split, filling of holidays, hyperparameter search, transaction-cost model, portfolio return, alpha claim or point-in-time vintage reconstruction is included. Positive yield changes are not positive bond returns. Historical data may be revised.</p><h2>Reproduction configuration</h2><pre>{
+  &quot;tenortrace_version&quot;: &quot;2.0.1&quot;,
+  &quot;config&quot;: {
+    &quot;window&quot;: 504,
+    &quot;test_size&quot;: 252,
+    &quot;step&quot;: 5,
+    &quot;ewma_decay&quot;: 0.94,
+    &quot;arima_order&quot;: [
+      1,
+      0,
+      0
+    ],
+    &quot;garch_order&quot;: [
+      1,
+      1
+    ]
+  },
+  &quot;quality&quot;: {
+    &quot;input_rows&quot;: 1043,
+    &quot;missing_rows&quot;: 45,
+    &quot;complete_rows&quot;: 998,
+    &quot;start&quot;: &quot;2022-01-03&quot;,
+    &quot;end&quot;: &quot;2025-12-31&quot;,
+    &quot;missing_policy&quot;: &quot;Drop incomplete dates; never forward-fill or backfill.&quot;
+  },
+  &quot;provenance&quot;: {
+    &quot;status&quot;: &quot;verified&quot;,
+    &quot;sha256&quot;: &quot;f8a929d55ece5777a59b0facacea2f42eee63c667505a767e66c21926ec0f793&quot;,
+    &quot;metadata&quot;: {
+      &quot;source&quot;: &quot;https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2,DGS5,DGS10&quot;,
+      &quot;source_provider&quot;: &quot;Board of Governors of the Federal Reserve System via FRED&quot;,
+      &quot;prepared_on&quot;: &quot;2026-12-08&quot;,
+      &quot;series&quot;: [
+        &quot;DGS2&quot;,
+        &quot;DGS5&quot;,
+        &quot;DGS10&quot;
+      ],
+      &quot;units&quot;: &quot;percent per annum&quot;,
+      &quot;requested_start&quot;: &quot;2022-01-01&quot;,
+      &quot;requested_end&quot;: &quot;2025-12-31&quot;,
+      &quot;raw_rows&quot;: 1043,
+      &quot;complete_rows&quot;: 998,
+      &quot;sha256&quot;: &quot;f8a929d55ece5777a59b0facacea2f42eee63c667505a767e66c21926ec0f793&quot;,
+      &quot;note&quot;: &quot;Historical downloaded snapshot, not a point-in-time vintage dataset.&quot;
+    }
+  },
+  &quot;input_sha256&quot;: &quot;f8a929d55ece5777a59b0facacea2f42eee63c667505a767e66c21926ec0f793&quot;,
+  &quot;versions&quot;: {
+    &quot;numpy&quot;: &quot;2.3.5&quot;,
+    &quot;pandas&quot;: &quot;2.2.3&quot;,
+    &quot;scipy&quot;: &quot;1.17.0&quot;,
+    &quot;statsmodels&quot;: &quot;0.15.0&quot;,
+    &quot;arch&quot;: &quot;9.0.0&quot;
+  },
+  &quot;series_date_forecasts&quot;: 153,
+  &quot;test_origin_dates&quot;: 51,
+  &quot;warning_count&quot;: 0,
+  &quot;scope&quot;: &quot;Historical one-observation-ahead Treasury yield-change research; not bond total returns or an investable strategy.&quot;
+}</pre></body></html>
